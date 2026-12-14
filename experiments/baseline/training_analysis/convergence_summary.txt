@@ -1,0 +1,53 @@
+TRAINING CONVERGENCE ANALYSIS
+============================================================
+
+CNN
+------------------------------------------------------------
+Total epochs: 5
+Initial validation accuracy: 23.20%
+Final validation accuracy: 53.90%
+Best validation accuracy: 72.20%
+Best accuracy epoch: 4
+Accuracy improvement: 30.70 pp
+Peak-to-final accuracy drop: 18.30 pp
+Initial validation loss: 2.2770
+Final validation loss: 1.2484
+Best validation loss: 0.9061
+Best loss epoch: 4
+Final generalization gap: -2.54 pp
+Validation accuracy decreases: 1
+Validation loss increases: 1
+
+Linear
+------------------------------------------------------------
+Total epochs: 50
+Initial validation accuracy: 12.10%
+Final validation accuracy: 48.60%
+Best validation accuracy: 48.60%
+Best accuracy epoch: 50
+Accuracy improvement: 36.50 pp
+Peak-to-final accuracy drop: 0.00 pp
+Initial validation loss: 1.0647
+Final validation loss: 0.7791
+Best validation loss: 0.7791
+Best loss epoch: 50
+Final generalization gap: 1.74 pp
+Validation accuracy decreases: 1
+Validation loss increases: 0
+
+MLP
+------------------------------------------------------------
+Total epochs: 5
+Initial validation accuracy: 38.10%
+Final validation accuracy: 74.10%
+Best validation accuracy: 74.10%
+Best accuracy epoch: 5
+Accuracy improvement: 36.00 pp
+Peak-to-final accuracy drop: 0.00 pp
+Initial validation loss: 2.1727
+Final validation loss: 1.2954
+Best validation loss: 1.2954
+Best loss epoch: 5
+Final generalization gap: 1.72 pp
+Validation accuracy decreases: 0
+Validation loss increases: 0
