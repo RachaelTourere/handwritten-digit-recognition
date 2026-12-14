@@ -1,0 +1,26 @@
+{
+    "experiment": "mlp_learning_rate",
+    "run_id": "run_001",
+    "settings": {
+        "model": "mlp",
+        "parameter": "learning_rate",
+        "values": [
+            0.001,
+            0.005,
+            0.01,
+            0.05,
+            0.1
+        ],
+        "fixed_parameters": {
+            "epochs": 5,
+            "batch_size": 64,
+            "seed": 42
+        }
+    },
+    "dataset_seed": 42,
+    "validation_ratio": 0.15,
+    "training_samples": 5000,
+    "validation_samples": 1000,
+    "dataset_fingerprint": "1407a6a76e2c2858449d41062c42c0c51882ada77ec8b63c473261544680c14c",
+    "evaluation_split": "validation"
+}

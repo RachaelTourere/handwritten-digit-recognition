@@ -1,0 +1,12 @@
+{
+    "run_name": "epochs_250",
+    "model": "linear",
+    "parameter": "epochs",
+    "parameter_value": 250,
+    "configuration": {
+        "learning_rate": 0.001,
+        "seed": 42,
+        "epochs": 250
+    },
+    "status": "started"
+}

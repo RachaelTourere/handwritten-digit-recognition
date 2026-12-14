@@ -1,0 +1,44 @@
+{
+    "run_name": "epochs_1000",
+    "model": "linear",
+    "parameter": "epochs",
+    "parameter_value": 1000,
+    "configuration": {
+        "learning_rate": 0.001,
+        "seed": 42,
+        "epochs": 1000
+    },
+    "status": "completed",
+    "metrics": {
+        "accuracy": 0.82,
+        "precision": 0.8298353360582109,
+        "recall": 0.8192910052752564,
+        "f1_score": 0.8172348735593685
+    },
+    "convergence": {
+        "total_epochs": 1000,
+        "initial_train_accuracy": 0.1044,
+        "final_train_accuracy": 0.8264,
+        "initial_val_accuracy": 0.121,
+        "final_val_accuracy": 0.82,
+        "best_val_accuracy": 0.82,
+        "best_accuracy_epoch": 995,
+        "initial_train_loss": 1.0713060485745152,
+        "final_train_loss": 0.45718344319555015,
+        "initial_val_loss": 1.0646884859894334,
+        "final_val_loss": 0.46999682553848093,
+        "best_val_loss": 0.46999682553848093,
+        "best_loss_epoch": 1000,
+        "accuracy_improvement_pp": 69.89999999999999,
+        "peak_to_final_drop_pp": 0.0,
+        "final_generalization_gap_pp": 0.6400000000000072,
+        "validation_loss_reduction": 0.5946916604509525,
+        "validation_accuracy_decreases": 19,
+        "validation_loss_increases": 0
+    },
+    "training_time_seconds": 31.858367399981944,
+    "prediction_time_seconds": 0.0013856000150553882,
+    "model_size_bytes": 63312,
+    "training_samples": 5000,
+    "validation_samples": 1000
+}

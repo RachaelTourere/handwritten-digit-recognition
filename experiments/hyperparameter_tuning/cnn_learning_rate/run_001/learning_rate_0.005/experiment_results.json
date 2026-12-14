@@ -1,0 +1,45 @@
+{
+    "run_name": "learning_rate_0.005",
+    "model": "cnn",
+    "parameter": "learning_rate",
+    "parameter_value": 0.005,
+    "configuration": {
+        "epochs": 5,
+        "batch_size": 64,
+        "seed": 42,
+        "learning_rate": 0.005
+    },
+    "status": "completed",
+    "metrics": {
+        "accuracy": 0.599,
+        "precision": 0.6006242035689846,
+        "recall": 0.5813472245069402,
+        "f1_score": 0.5416006939820659
+    },
+    "convergence": {
+        "total_epochs": 5,
+        "initial_train_accuracy": 0.1962,
+        "final_train_accuracy": 0.6162,
+        "initial_val_accuracy": 0.205,
+        "final_val_accuracy": 0.599,
+        "best_val_accuracy": 0.599,
+        "best_accuracy_epoch": 5,
+        "initial_train_loss": 2.2927610065460207,
+        "final_train_loss": 2.015388758468628,
+        "initial_val_loss": 2.2944024791717528,
+        "final_val_loss": 2.015286651611328,
+        "best_val_loss": 2.015286651611328,
+        "best_loss_epoch": 5,
+        "accuracy_improvement_pp": 39.4,
+        "peak_to_final_drop_pp": 0.0,
+        "final_generalization_gap_pp": 1.7199999999999993,
+        "validation_loss_reduction": 0.27911582756042463,
+        "validation_accuracy_decreases": 0,
+        "validation_loss_increases": 0
+    },
+    "training_time_seconds": 1.7364625000045635,
+    "prediction_time_seconds": 0.020652400009566918,
+    "model_size_bytes": 39653,
+    "training_samples": 5000,
+    "validation_samples": 1000
+}

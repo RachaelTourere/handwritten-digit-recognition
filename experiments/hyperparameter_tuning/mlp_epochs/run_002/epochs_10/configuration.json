@@ -1,0 +1,13 @@
+{
+    "run_name": "epochs_10",
+    "model": "mlp",
+    "parameter": "epochs",
+    "parameter_value": 10,
+    "configuration": {
+        "learning_rate": 0.1,
+        "batch_size": 64,
+        "seed": 42,
+        "epochs": 10
+    },
+    "status": "started"
+}

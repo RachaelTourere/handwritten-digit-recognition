@@ -1,0 +1,13 @@
+{
+    "run_name": "batch_size_16",
+    "model": "cnn",
+    "parameter": "batch_size",
+    "parameter_value": 16,
+    "configuration": {
+        "epochs": 30,
+        "learning_rate": 0.05,
+        "seed": 42,
+        "batch_size": 16
+    },
+    "status": "started"
+}
