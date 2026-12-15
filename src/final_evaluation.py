@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import time
 
@@ -70,6 +71,65 @@ def get_config(mode, profile="baseline"):
         })
 
     return config
+
+
+# Generate a SHA-256 fingerprint for a NumPy array.
+def calculate_array_hash(array):
+    array = np.ascontiguousarray(array)
+
+    return hashlib.sha256(array.tobytes()).hexdigest()
+
+
+# Save evaluation dataset integrity information.
+def save_dataset_integrity(
+    X_eval,
+    y_eval,
+    config,
+    mode,
+    results_dir
+):
+    if len(X_eval) != len(y_eval):
+        raise ValueError(
+            "Evaluation image and label counts do not match."
+        )
+
+    integrity = {
+        "dataset": "MNIST",
+        "mode": mode,
+        "configuration": config["profile"],
+        "dataset_seed": 42,
+        "validation_ratio": 0.15,
+        "evaluation_split": config["evaluation_split"],
+        "sample_count": len(X_eval),
+        "image_shape": list(X_eval.shape),
+        "label_shape": list(y_eval.shape),
+        "image_dtype": str(X_eval.dtype),
+        "label_dtype": str(y_eval.dtype),
+        "image_sha256": calculate_array_hash(X_eval),
+        "label_sha256": calculate_array_hash(y_eval)
+    }
+
+    file_path = results_dir / "dataset_integrity.json"
+
+    with open(file_path, "w", encoding="utf-8") as file:
+        json.dump(integrity, file, indent=4)
+
+    print("\nDATASET INTEGRITY")
+    print("=" * 40)
+
+    print("Dataset:", integrity["dataset"])
+    print("Evaluation split:", integrity["evaluation_split"])
+    print("Sample count:", integrity["sample_count"])
+
+    print("\nEvaluation image SHA-256:")
+    print(integrity["image_sha256"])
+
+    print("\nEvaluation label SHA-256:")
+    print(integrity["label_sha256"])
+
+    print("\nIntegrity record saved in:", file_path)
+
+    return integrity
 
 
 # Calculate classification performance metrics.
@@ -584,6 +644,15 @@ def main():
     np.save(
         results_dir / "actual_labels.npy",
         y_eval
+    )
+
+    # Record the exact evaluation dataset before classification.
+    save_dataset_integrity(
+        X_eval,
+        y_eval,
+        config,
+        args.mode,
+        results_dir
     )
 
     results = {}
