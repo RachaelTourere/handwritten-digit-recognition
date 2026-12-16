@@ -55,7 +55,8 @@ def calculate_accuracy(predictions, actual_labels):
 # Evaluate multiple k values efficiently.
 def evaluate_knn_batched(
     X_train, y_train, X_test, y_test,
-    k_values=(1, 3, 5), batch_size=32
+    k_values=(1, 3, 5), batch_size=32,
+    verbose=True
 ):
     # Flatten images and use float64 for distance calculations.
     train = np.asarray(X_train, dtype=np.float64).reshape(len(X_train), -1)
@@ -108,7 +109,8 @@ def evaluate_knn_batched(
                 predictions == y_test[start:start + len(batch)]
             )
 
-        print(
+        if verbose:
+            print(
             f"Evaluated {min(start + batch_size, len(test))}"
             f"/{len(test)} images",
             flush=True
