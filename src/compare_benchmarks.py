@@ -148,6 +148,192 @@ def load_benchmark_results(
     return benchmark_results
 
 
+def validate_dataset_fingerprints(baseline, optimized):
+    """
+    Verify dataset fingerprints across benchmark experiments.
+
+    Legacy quick-mode experiments without fingerprints may
+    still be compared, but their dataset identity cannot be
+    independently verified.
+
+    Development and full-mode experiments require complete
+    and matching SHA-256 fingerprints.
+    """
+
+    fingerprint_fields = (
+        "training_image_sha256",
+        "training_label_sha256",
+        "validation_image_sha256",
+        "validation_label_sha256",
+        "evaluation_image_sha256",
+        "evaluation_label_sha256"
+    )
+
+    required_fields = (
+        "fingerprint_algorithm",
+        *fingerprint_fields
+    )
+
+    baseline_dataset = baseline["dataset"]
+    optimized_dataset = optimized["dataset"]
+
+    mismatches = []
+
+    baseline_has_metadata = any(
+        field in baseline_dataset
+        for field in required_fields
+    )
+
+    optimized_has_metadata = any(
+        field in optimized_dataset
+        for field in required_fields
+    )
+
+    # Preserve compatibility with legacy quick-mode results.
+    if not baseline_has_metadata and not optimized_has_metadata:
+
+        if (
+            baseline["mode"] == "quick"
+            and optimized["mode"] == "quick"
+        ):
+            print(
+                "[WARNING] Legacy quick-mode experiments "
+                "do not contain dataset fingerprints."
+            )
+
+            print(
+                "[WARNING] Dataset identity cannot be "
+                "independently verified."
+            )
+
+            return {
+                "status": "legacy_unverified",
+                "verified": False,
+                "fingerprint_algorithm": None,
+                "fingerprints_checked": 0,
+                "mismatches": []
+            }
+
+        mismatches.append(
+            "Dataset fingerprints are required for "
+            "development and full-mode experiments."
+        )
+
+        return {
+            "status": "failed",
+            "verified": False,
+            "fingerprint_algorithm": None,
+            "fingerprints_checked": 0,
+            "mismatches": mismatches
+        }
+
+    # Validate fingerprint metadata in both experiments.
+    for configuration, dataset in (
+        ("baseline", baseline_dataset),
+        ("optimized", optimized_dataset)
+    ):
+
+        for field in required_fields:
+
+            if field not in dataset:
+                mismatches.append(
+                    f"{configuration}: missing dataset "
+                    f"fingerprint field '{field}'."
+                )
+
+        if dataset.get("fingerprint_algorithm") != "SHA-256":
+            mismatches.append(
+                f"{configuration}: unsupported or missing "
+                "fingerprint algorithm."
+            )
+
+        # Verify that each fingerprint is a valid SHA-256
+        # hexadecimal string.
+        for field in fingerprint_fields:
+
+            if field not in dataset:
+                continue
+
+            fingerprint = dataset[field]
+
+            if (
+                not isinstance(fingerprint, str)
+                or len(fingerprint) != 64
+                or any(
+                    character not in "0123456789abcdefABCDEF"
+                    for character in fingerprint
+                )
+            ):
+                mismatches.append(
+                    f"{configuration}: malformed "
+                    f"fingerprint '{field}'."
+                )
+
+        # Validation-based experiments must evaluate
+        # against the recorded validation partition.
+        if dataset.get("evaluation_split") == "validation":
+
+            for data_type in ("image", "label"):
+
+                validation_field = (
+                    f"validation_{data_type}_sha256"
+                )
+
+                evaluation_field = (
+                    f"evaluation_{data_type}_sha256"
+                )
+
+                validation_hash = dataset.get(
+                    validation_field
+                )
+
+                evaluation_hash = dataset.get(
+                    evaluation_field
+                )
+
+                if (
+                    isinstance(validation_hash, str)
+                    and isinstance(evaluation_hash, str)
+                    and validation_hash.lower()
+                    != evaluation_hash.lower()
+                ):
+                    mismatches.append(
+                        f"{configuration}: validation and "
+                        f"evaluation {data_type} fingerprints "
+                        "do not match."
+                    )
+
+    # Compare fingerprints only after metadata validation.
+    fingerprints_checked = 0
+
+    if not mismatches:
+
+        for field in fingerprint_fields:
+
+            fingerprints_checked += 1
+
+            if (
+                baseline_dataset[field].lower()
+                != optimized_dataset[field].lower()
+            ):
+                mismatches.append(
+                    f"Dataset fingerprint mismatch: {field}."
+                )
+
+            else:
+                print(f"[PASS] Dataset fingerprint: {field}")
+
+    verified = not mismatches
+
+    return {
+        "status": "verified" if verified else "failed",
+        "verified": verified,
+        "fingerprint_algorithm": "SHA-256",
+        "fingerprints_checked": fingerprints_checked,
+        "mismatches": mismatches
+    }
+
+
 def validate_benchmark_compatibility(baseline, optimized):
     """
     Verify that baseline and optimized benchmark experiments
@@ -224,6 +410,16 @@ def validate_benchmark_compatibility(baseline, optimized):
             baseline["dataset"][field],
             optimized["dataset"][field]
         )
+
+    # Verify dataset fingerprints.
+    fingerprint_validation = validate_dataset_fingerprints(
+        baseline,
+        optimized
+    )
+
+    mismatches.extend(
+        fingerprint_validation["mismatches"]
+    )
 
     # Verify unchanged hyperparameters.
     unchanged_hyperparameters = {
@@ -331,10 +527,21 @@ def validate_benchmark_compatibility(baseline, optimized):
             "Benchmark experiments are not compatible."
         )
 
-    print("\nAll compatibility checks passed.")
+    print("\nAll required compatibility checks passed.")
     print("Experiments are compatible for comparison.")
 
-    return True
+    if fingerprint_validation["verified"]:
+        print(
+            "Dataset fingerprint verification: PASSED"
+        )
+
+    else:
+        print(
+            "Dataset fingerprint verification: "
+            "LEGACY UNVERIFIED"
+        )
+
+    return fingerprint_validation
 
 
 def calculate_accuracy_comparison(baseline_result, optimized_result):
@@ -817,7 +1024,7 @@ def create_benchmark_comparison(baseline, optimized):
     """
 
     # Verify experimental compatibility before comparison.
-    validate_benchmark_compatibility(
+    fingerprint_validation = validate_benchmark_compatibility(
         baseline,
         optimized
     )
@@ -874,6 +1081,9 @@ def create_benchmark_comparison(baseline, optimized):
 
         "compatibility_validated": True,
 
+        "dataset_fingerprint_validation":
+            fingerprint_validation,
+
         "classifier_count": len(classifier_comparisons),
 
         "experimental_settings": {
@@ -900,6 +1110,15 @@ def create_benchmark_comparison(baseline, optimized):
         "pareto_analysis": pareto_analysis,
 
         "methodological_notes": [
+            (
+                "All six SHA-256 dataset fingerprints "
+                "matched across both benchmark experiments."
+                if fingerprint_validation["verified"]
+                else
+                "Legacy quick-mode benchmark experiments "
+                "lack dataset fingerprints. Dataset identity "
+                "could not be independently verified."
+            ),
             (
                 "Baseline and optimized experiments were "
                 "validated for compatible experimental conditions."
@@ -3588,9 +3807,13 @@ def parse_arguments():
 
     parser.add_argument(
         "--mode",
-        choices=["quick", "full"],
+        choices=["quick", "development", "full"],
         default="quick",
-        help="Evaluation mode of the benchmark experiments."
+        help=(
+            "quick: subset validation experiments; "
+            "development: full-training validation experiments; "
+            "full: official test experiments"
+        )
     )
 
     parser.add_argument(
@@ -3744,6 +3967,33 @@ def print_completion_summary(
             if comparison["compatibility_validated"]
             else "Not validated"
         )
+    )
+
+    # Report dataset fingerprint verification separately.
+    fingerprint_validation = comparison.get(
+        "dataset_fingerprint_validation"
+    )
+
+    if fingerprint_validation is None:
+        fingerprint_status = "Not recorded"
+
+    elif fingerprint_validation["verified"]:
+        fingerprints_checked = fingerprint_validation[
+            "fingerprints_checked"
+        ]
+
+        fingerprint_status = (
+            f"Verified ({fingerprints_checked}/6 SHA-256 fingerprints)"
+        )
+
+    elif fingerprint_validation["status"] == "legacy_unverified":
+        fingerprint_status = "Legacy unverified"
+
+    else:
+        fingerprint_status = "Not verified"
+
+    print(
+        f"Dataset fingerprint verification: {fingerprint_status}"
     )
 
     print("\nKEY COMPARATIVE FINDINGS")

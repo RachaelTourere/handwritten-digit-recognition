@@ -16,7 +16,11 @@ import matplotlib.pyplot as plt
 
 from threadpoolctl import threadpool_info, threadpool_limits
 
-from final_evaluation import get_config
+from final_evaluation import (
+    get_config,
+    calculate_array_hash
+)
+
 from data_loader import load_train_val_test
 
 from knn import evaluate_knn_batched
@@ -148,7 +152,7 @@ def measure_execution(function, *args, **kwargs):
     return result, elapsed
 
 
-# Prepare the dataset using the existing evaluation settings.
+# Prepare the dataset for computational benchmarking.
 def prepare_dataset(mode, config):
     print("\nLoading official MNIST dataset...", flush=True)
 
@@ -163,13 +167,36 @@ def prepare_dataset(mode, config):
     X_val = X_val[:config["val_size"]]
     y_val = y_val[:config["val_size"]]
 
-    # Select the appropriate evaluation dataset.
-    if mode == "quick":
+    # Select the evaluation dataset using the configuration.
+    # Only full mode may use the official MNIST test set.
+    if config["evaluation_split"] == "validation":
         X_eval = X_val
         y_eval = y_val
-    else:
+
+    elif config["evaluation_split"] == "test" and mode == "full":
         X_eval = X_test
         y_eval = y_test
+
+    else:
+        raise ValueError(
+            "Unsupported evaluation dataset split for the selected mode."
+        )
+
+    # Verify image and label alignment.
+    if len(X_train) != len(y_train):
+        raise ValueError(
+            "Training image and label counts do not match."
+        )
+
+    if len(X_val) != len(y_val):
+        raise ValueError(
+            "Validation image and label counts do not match."
+        )
+
+    if len(X_eval) != len(y_eval):
+        raise ValueError(
+            "Evaluation image and label counts do not match."
+        )
 
     print("\nBENCHMARK DATASET")
     print("=" * 50)
@@ -186,6 +213,66 @@ def prepare_dataset(mode, config):
         "X_eval": X_eval,
         "y_eval": y_eval
     }
+
+
+# Record dataset metadata and reproducible fingerprints.
+def collect_dataset_metadata(data, config):
+    metadata = {
+        "training_samples": len(data["X_train"]),
+        "validation_samples": len(data["X_val"]),
+        "evaluation_samples": len(data["X_eval"]),
+        "evaluation_split": config["evaluation_split"],
+
+        "fingerprint_algorithm": "SHA-256",
+
+        "training_image_sha256": calculate_array_hash(
+            data["X_train"]
+        ),
+
+        "training_label_sha256": calculate_array_hash(
+            data["y_train"]
+        ),
+
+        "validation_image_sha256": calculate_array_hash(
+            data["X_val"]
+        ),
+
+        "validation_label_sha256": calculate_array_hash(
+            data["y_val"]
+        ),
+
+        "evaluation_image_sha256": calculate_array_hash(
+            data["X_eval"]
+        ),
+
+        "evaluation_label_sha256": calculate_array_hash(
+            data["y_eval"]
+        )
+    }
+
+    print("\nBENCHMARK DATASET INTEGRITY")
+    print("=" * 50)
+    print("Fingerprint algorithm: SHA-256")
+
+    print("\nTraining image SHA-256:")
+    print(metadata["training_image_sha256"])
+
+    print("\nTraining label SHA-256:")
+    print(metadata["training_label_sha256"])
+
+    print("\nValidation image SHA-256:")
+    print(metadata["validation_image_sha256"])
+
+    print("\nValidation label SHA-256:")
+    print(metadata["validation_label_sha256"])
+
+    print("\nEvaluation image SHA-256:")
+    print(metadata["evaluation_image_sha256"])
+
+    print("\nEvaluation label SHA-256:")
+    print(metadata["evaluation_label_sha256"])
+
+    return metadata
 
 
 # Initialize an iterative classifier using existing settings.
@@ -732,7 +819,7 @@ def run_benchmarks(
     latency_samples=100,
     warmup_count=10
 ):
-    if mode not in ("quick", "full"):
+    if mode not in ("quick", "development", "full"):
         raise ValueError("Invalid evaluation mode.")
 
     if profile not in ("baseline", "optimized"):
@@ -764,6 +851,9 @@ def run_benchmarks(
 
     # Prepare the dataset once for all selected classifiers.
     data = prepare_dataset(mode, config)
+
+    # Record dataset integrity outside timed classifier operations.
+    dataset_metadata = collect_dataset_metadata(data, config)
 
     results = {}
 
@@ -833,12 +923,7 @@ def run_benchmarks(
         "latency_samples": latency_samples,
         "warmup_count": warmup_count,
 
-        "dataset": {
-            "training_samples": len(data["X_train"]),
-            "validation_samples": len(data["X_val"]),
-            "evaluation_samples": len(data["X_eval"]),
-            "evaluation_split": config["evaluation_split"]
-        },
+        "dataset": dataset_metadata,
 
         "environment": collect_environment(),
 
@@ -1744,9 +1829,13 @@ def parse_arguments():
 
     parser.add_argument(
         "--mode",
-        choices=["quick", "full"],
+        choices=["quick", "development", "full"],
         default="quick",
-        help="Dataset evaluation mode (default: quick)."
+        help=(
+            "quick: subset training and validation; "
+            "development: full training and validation; "
+            "full: final official test evaluation"
+        )
     )
 
     parser.add_argument(

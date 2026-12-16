@@ -44,7 +44,7 @@ def get_config(mode, profile="baseline"):
         "profile": profile,
         "train_size": 5000 if quick else 51000,
         "val_size": 1000 if quick else 9000,
-        "evaluation_split": "validation" if quick else "test",
+        "evaluation_split": "test" if mode == "full" else "validation",
         "linear_epochs": 50 if quick else 500,
         "mlp_epochs": 5 if quick else 10,
         "cnn_epochs": 5 if quick else 10,
@@ -558,8 +558,13 @@ def main():
 
     parser.add_argument(
         "--mode",
-        choices=["quick", "full"],
-        default="quick"
+        choices=["quick", "development", "full"],
+        default="quick",
+        help=(
+            "quick: subset training and validation; "
+            "development: full training and validation; "
+            "full: final official test evaluation"
+        )
     )
 
     parser.add_argument(
@@ -626,14 +631,20 @@ def main():
     X_val = X_val[:config["val_size"]]
     y_val = y_val[:config["val_size"]]
 
-    # Quick mode uses validation images.
-    # Full mode uses the official MNIST test set.
-    if args.mode == "quick":
+    # Quick and development modes use validation data.
+    # Only full mode uses the official MNIST test set.
+    if config["evaluation_split"] == "validation":
         X_eval = X_val
         y_eval = y_val
-    else:
+
+    elif config["evaluation_split"] == "test":
         X_eval = X_test
         y_eval = y_test
+
+    else:
+        raise ValueError(
+            "Unsupported evaluation dataset split."
+        )
 
     print("\nDataset configuration:")
     print("Training images:", len(X_train))
