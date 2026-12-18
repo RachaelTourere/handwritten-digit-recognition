@@ -170,7 +170,7 @@ class ModelService:
 
         self.knn_images = np.ascontiguousarray(
             X_train.reshape(len(X_train), 784),
-            dtype=np.float64,
+            dtype=np.float32,
         )
 
         self.knn_labels = np.asarray(
@@ -224,7 +224,7 @@ class ModelService:
     def predict_knn(self, image, k):
         image = np.asarray(
             image,
-            dtype=np.float64,
+            dtype=np.float32,
         ).reshape(784)
 
         image_norm = np.dot(image, image)
