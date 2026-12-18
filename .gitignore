@@ -38,3 +38,13 @@ desktop.ini
 
 # Log files
 *.log
+
+# Frontend dependencies and generated builds
+node_modules/
+dist/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
