@@ -3057,3 +3057,888 @@
     -webkit-background-clip: text;
     color: transparent;
 }
+
+/* =========================================================
+   PATTERNLAB — CLASSIFIER RESEARCH
+   ========================================================= */
+
+.research-models-page {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.research-models-page .page-heading {
+    margin-bottom: 0;
+}
+
+.research-heading-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 12px;
+    background: rgba(168, 85, 247, 0.07);
+    color: var(--primary-light);
+    font-size: 0.82rem;
+}
+
+
+/* Research statistics */
+
+.research-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.research-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(
+        145deg,
+        rgba(168, 85, 247, 0.06),
+        var(--surface)
+    );
+}
+
+.research-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--primary-light);
+}
+
+.research-stat-card > strong {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--text-bright);
+    font-variant-numeric: tabular-nums;
+}
+
+.research-stat-card > span {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+
+/* Experiment selection */
+
+.experiment-option-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.experiment-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.experiment-option:hover,
+.experiment-option.active {
+    border-color: var(--primary);
+    background: rgba(168, 85, 247, 0.08);
+}
+
+.experiment-option svg {
+    color: var(--primary-light);
+}
+
+.experiment-option strong {
+    font-size: 0.95rem;
+}
+
+.experiment-option span {
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.6;
+}
+
+.experiment-active-line {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--gradient);
+}
+
+.research-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 14px;
+    border: 1px solid rgba(129, 140, 248, 0.16);
+    border-radius: 10px;
+    background: rgba(129, 140, 248, 0.045);
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+.research-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--accent);
+}
+
+.research-notice p {
+    margin: 0;
+}
+
+
+/* Metric selector */
+
+.research-metric-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 22px 0;
+}
+
+.research-metric-tab {
+    padding: 10px 19px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.research-metric-tab:hover,
+.research-metric-tab.active {
+    border-color: var(--primary);
+    background: rgba(168, 85, 247, 0.12);
+    color: var(--primary-light);
+}
+
+
+/* Leaderboard */
+
+.leaderboard-highlight {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(251, 191, 36, 0.22);
+    border-radius: 14px;
+    background: linear-gradient(
+        110deg,
+        rgba(251, 191, 36, 0.07),
+        rgba(168, 85, 247, 0.04)
+    );
+}
+
+.leaderboard-trophy {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.1);
+    color: var(--warning);
+}
+
+.leaderboard-highlight > div:nth-child(2) {
+    flex: 1;
+}
+
+.leaderboard-highlight span {
+    color: var(--warning);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.leaderboard-highlight h3 {
+    margin: 7px 0 0;
+    font-size: 1.2rem;
+}
+
+.leaderboard-highlight > strong {
+    color: var(--warning);
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.research-leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 35px 175px minmax(0, 1fr) 78px;
+    align-items: center;
+    gap: 15px;
+}
+
+.leaderboard-rank {
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.leaderboard-rank.first {
+    color: var(--warning);
+}
+
+.leaderboard-model-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.leaderboard-model-name small {
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: rgba(168, 85, 247, 0.12);
+    color: var(--primary-light);
+    font-size: 0.52rem;
+}
+
+.leaderboard-track {
+    height: 15px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.leaderboard-fill {
+    height: 100%;
+    border-radius: 5px;
+}
+
+.leaderboard-row > strong {
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+
+/* Multi-metric chart */
+
+.research-grouped-chart {
+    width: 100%;
+    height: 380px;
+    min-width: 0;
+    margin-top: 25px;
+}
+
+
+/* Classifier profiles */
+
+.research-section-heading {
+    margin: 12px 0 24px;
+}
+
+.research-section-heading h2 {
+    margin: 10px 0;
+    font-size: 1.8rem;
+}
+
+.research-section-heading p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.classifier-profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.classifier-profile {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.25s ease;
+}
+
+.classifier-profile.expanded {
+    border-color: var(--profile-color);
+}
+
+.classifier-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    width: 100%;
+    padding: 22px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.classifier-profile-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 57px;
+    height: 57px;
+    border: 1px solid var(--profile-color);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--profile-color);
+    font-size: 0.85rem;
+    font-weight: 750;
+}
+
+.classifier-profile-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.classifier-profile-title span {
+    color: var(--profile-color);
+    font-size: 0.7rem;
+}
+
+.classifier-profile-title h3 {
+    margin: 6px 0 0;
+    font-size: 1.05rem;
+}
+
+.classifier-profile-header > div:last-child {
+    color: var(--muted);
+}
+
+.profile-default-badge {
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--primary-light);
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+
+.classifier-profile-collapse {
+    overflow: hidden;
+}
+
+.classifier-profile-content {
+    padding: 0 24px 25px;
+}
+
+.classifier-profile-content > p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.classifier-profile-content h4 {
+    margin: 25px 0 12px;
+    font-size: 0.95rem;
+}
+
+.profile-architecture {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--background-secondary);
+}
+
+.architecture-step {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+}
+
+.architecture-step span {
+    flex: 1;
+    padding: 14px 10px;
+    border: 1px solid var(--profile-color);
+    border-radius: 9px;
+    color: var(--profile-color);
+    font-size: 0.76rem;
+    text-align: center;
+}
+
+.architecture-step svg {
+    flex-shrink: 0;
+    color: var(--muted);
+}
+
+.profile-variant-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(145px, 1fr)
+    );
+    gap: 13px;
+    margin-top: 24px;
+}
+
+.profile-variant {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.profile-variant span {
+    font-size: 0.8rem;
+}
+
+.profile-variant strong {
+    color: var(--profile-color);
+    font-size: 1.8rem;
+}
+
+.profile-variant small {
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.profile-pros-cons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.profile-pros-cons > div {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.profile-pros-cons h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 16px;
+}
+
+.profile-pros-cons > div:first-child h4 {
+    color: var(--success);
+}
+
+.profile-pros-cons > div:last-child h4 {
+    color: var(--warning);
+}
+
+.profile-pros-cons p {
+    position: relative;
+    padding-left: 14px;
+    margin: 10px 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.profile-pros-cons p::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "•";
+    color: var(--profile-color);
+}
+
+.profile-complexity-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(170px, 1fr)
+    );
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.profile-complexity-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.profile-complexity-grid span {
+    color: var(--muted);
+    font-size: 0.72rem;
+    text-transform: capitalize;
+}
+
+.profile-complexity-grid strong {
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.complexity-footnote {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 0.73rem;
+    line-height: 1.7;
+}
+
+
+/* Evaluation table */
+
+.research-table-wrapper {
+    overflow-x: auto;
+    margin-top: 22px;
+}
+
+.research-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.research-table th {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    text-align: right;
+    font-weight: 600;
+}
+
+.research-table th button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.research-table th button:hover {
+    color: var(--primary-light);
+}
+
+.research-table td {
+    padding: 17px 15px;
+    border-bottom: 1px solid rgba(48, 36, 66, 0.65);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.research-table th:first-child,
+.research-table td:first-child {
+    text-align: left;
+}
+
+.research-table tbody tr:hover {
+    background: rgba(168, 85, 247, 0.045);
+}
+
+.research-model-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 9px;
+    border-radius: 50%;
+}
+
+
+/* Model selection rationale */
+
+.rationale-model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.rationale-model-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.rationale-model-card.preferred {
+    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(168, 85, 247, 0.06);
+}
+
+.rationale-model-card svg {
+    color: var(--primary-light);
+}
+
+.rationale-model-card > span {
+    color: var(--muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+}
+
+.rationale-model-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.rationale-model-card > strong {
+    color: var(--primary-light);
+    font-size: 2.5rem;
+}
+
+.rationale-model-card p {
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.8;
+}
+
+.rationale-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.rationale-benefits > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.rationale-benefits svg {
+    color: var(--primary-light);
+}
+
+.rationale-benefits strong {
+    font-size: 0.85rem;
+}
+
+.rationale-benefits p {
+    color: var(--muted);
+    font-size: 0.77rem;
+    line-height: 1.7;
+}
+
+
+/* Research methodology */
+
+.methodology-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.methodology-stat-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.methodology-stat-grid span {
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.methodology-stat-grid strong {
+    font-size: 1.05rem;
+}
+
+.methodology-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.methodology-notes > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.methodology-notes svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--accent);
+}
+
+.methodology-notes p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.research-limitation {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid rgba(251, 191, 36, 0.22);
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.045);
+}
+
+.research-limitation svg {
+    flex-shrink: 0;
+    color: var(--warning);
+}
+
+.research-limitation strong {
+    color: var(--warning);
+    font-size: 0.85rem;
+}
+
+.research-limitation p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+
+/* Responsive research layout */
+
+@media (max-width: 1000px) {
+    .research-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-architecture {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .architecture-step {
+        flex-direction: column;
+    }
+
+    .architecture-step span {
+        width: 100%;
+    }
+
+    .architecture-step svg {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .experiment-option-grid,
+    .profile-pros-cons,
+    .rationale-model-grid,
+    .rationale-benefits {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .methodology-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .leaderboard-row {
+        grid-template-columns: 25px 100px minmax(0, 1fr) 60px;
+        gap: 8px;
+    }
+
+    .leaderboard-model-name,
+    .leaderboard-row > strong {
+        font-size: 0.68rem;
+    }
+
+    .leaderboard-track {
+        height: 11px;
+    }
+
+    .leaderboard-highlight {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .leaderboard-highlight h3 {
+        font-size: 0.95rem;
+    }
+
+    .research-grouped-chart {
+        height: 320px;
+    }
+
+    .classifier-profile-header {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .classifier-profile-title h3 {
+        font-size: 0.9rem;
+    }
+
+    .profile-default-badge {
+        display: none;
+    }
+
+    .classifier-profile-content {
+        padding: 0 16px 20px;
+    }
+
+    .research-stat-card {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .experiment-option,
+    .research-metric-tab,
+    .classifier-profile {
+        transition: none;
+    }
+}

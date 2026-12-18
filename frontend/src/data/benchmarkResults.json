@@ -1,0 +1,814 @@
+{
+    "schema_version": 1,
+    "dataset": "MNIST",
+    "mode": "quick",
+    "training_samples": 5000,
+    "validation_samples": 1000,
+    "configurations": {
+        "baseline": {
+            "run_id": "run_0002",
+            "trial_count": 5,
+            "latency_samples": 100,
+            "warmup_count": 10,
+            "requested_thread_limit": 6,
+            "classifiers": [
+                {
+                    "id": "knn_1",
+                    "name": "KNN (k=1)",
+                    "source_key": "KNN_k1",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.938,
+                            "median": 0.938,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.938,
+                            "maximum": 0.938
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0,
+                            "median": 0.0,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.0,
+                            "maximum": 0.0
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.17741475999937392,
+                            "median": 0.15664280000783037,
+                            "standard_deviation": 0.041620299545180886,
+                            "minimum": 0.15169929999683518,
+                            "maximum": 0.24958669999614358
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 5840.479612553702,
+                            "median": 6383.951256936235,
+                            "standard_deviation": 1092.9940353901768,
+                            "minimum": 4006.6237504460423,
+                            "maximum": 6591.988229483342
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 18.60508339983062,
+                            "median": 17.046407999732764,
+                            "standard_deviation": 3.429663675924167,
+                            "minimum": 16.805260999390157,
+                            "maximum": 24.71772399949259
+                        }
+                    }
+                },
+                {
+                    "id": "knn_3",
+                    "name": "KNN (k=3)",
+                    "source_key": "KNN_k3",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.942,
+                            "median": 0.942,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.942,
+                            "maximum": 0.942
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0,
+                            "median": 0.0,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.0,
+                            "maximum": 0.0
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.15449096000229473,
+                            "median": 0.14772559999255463,
+                            "standard_deviation": 0.015261834814802358,
+                            "minimum": 0.1465028000093298,
+                            "maximum": 0.18166919999930542
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 6517.934495543691,
+                            "median": 6769.3074189605595,
+                            "standard_deviation": 570.3323048109751,
+                            "minimum": 5504.510395839379,
+                            "maximum": 6825.808106987147
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 17.055017399514327,
+                            "median": 16.772514000476804,
+                            "standard_deviation": 0.6252146445396362,
+                            "minimum": 16.671697999554453,
+                            "maximum": 18.14892699912889
+                        }
+                    }
+                },
+                {
+                    "id": "knn_5",
+                    "name": "KNN (k=5)",
+                    "source_key": "KNN_k5",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.936,
+                            "median": 0.936,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.936,
+                            "maximum": 0.936
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0,
+                            "median": 0.0,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.0,
+                            "maximum": 0.0
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.1460458000015933,
+                            "median": 0.14598689999547787,
+                            "standard_deviation": 0.001295975290343482,
+                            "minimum": 0.1448060999973677,
+                            "maximum": 0.14817530001164414
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 6847.595346065457,
+                            "median": 6849.929685683964,
+                            "standard_deviation": 60.3231306805106,
+                            "minimum": 6748.76311990876,
+                            "maximum": 6905.786427631005
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 16.69944559969008,
+                            "median": 16.64978999979212,
+                            "standard_deviation": 0.09008640430590469,
+                            "minimum": 16.640481999493204,
+                            "maximum": 16.852605000603944
+                        }
+                    }
+                },
+                {
+                    "id": "naive_bayes",
+                    "name": "Naive Bayes",
+                    "source_key": "Naive_Bayes",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.817,
+                            "median": 0.817,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.817,
+                            "maximum": 0.817
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0069153200020082295,
+                            "median": 0.0068710000050487,
+                            "standard_deviation": 0.00047086270723461533,
+                            "minimum": 0.006243800002266653,
+                            "maximum": 0.007470800002920441
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.06560573999595362,
+                            "median": 0.06562769999436568,
+                            "standard_deviation": 0.000479381926956342,
+                            "minimum": 0.06496150000020862,
+                            "maximum": 0.06622179999249056
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 15243.220188594301,
+                            "median": 15237.468326420896,
+                            "standard_deviation": 111.44878090523305,
+                            "minimum": 15100.767422712737,
+                            "maximum": 15393.733211160281
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.06738000002223998,
+                            "median": 0.0660859995696228,
+                            "standard_deviation": 0.003342277988325034,
+                            "minimum": 0.06521900024381466,
+                            "maximum": 0.07321199998841621
+                        }
+                    }
+                },
+                {
+                    "id": "linear",
+                    "name": "Linear Classifier",
+                    "source_key": "Linear",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.486,
+                            "median": 0.486,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.486,
+                            "maximum": 0.486
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 1.6210041999991518,
+                            "median": 1.620009200007189,
+                            "standard_deviation": 0.008411695303525044,
+                            "minimum": 1.6127860999986297,
+                            "maximum": 1.6323894999950426
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0014284600008977577,
+                            "median": 0.0014385999966179952,
+                            "standard_deviation": 5.7513588962020074e-05,
+                            "minimum": 0.0013512000004993752,
+                            "maximum": 0.0014891000028001145
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 700974.161896958,
+                            "median": 695120.2574384124,
+                            "standard_deviation": 28557.99024738032,
+                            "minimum": 671546.5704919702,
+                            "maximum": 740082.8890100806
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.006223000003956258,
+                            "median": 0.006222000520210713,
+                            "standard_deviation": 1.562055541508141e-05,
+                            "minimum": 0.006205999670783058,
+                            "maximum": 0.00624599982984364
+                        }
+                    }
+                },
+                {
+                    "id": "mlp",
+                    "name": "MLP",
+                    "source_key": "MLP",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.741,
+                            "median": 0.741,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.741,
+                            "maximum": 0.741
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.41336038000008557,
+                            "median": 0.42172820000268985,
+                            "standard_deviation": 0.017994583803197843,
+                            "minimum": 0.39359089999925345,
+                            "maximum": 0.42874650000885595
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0007348600047407672,
+                            "median": 0.000792799997725524,
+                            "standard_deviation": 0.00011770400408172355,
+                            "minimum": 0.0005479000101331621,
+                            "maximum": 0.000822900008643046
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 1393880.6099383032,
+                            "median": 1261352.1731444441,
+                            "standard_deviation": 259441.99053210518,
+                            "minimum": 1215214.4725930798,
+                            "maximum": 1825150.5411670993
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.05752419974305667,
+                            "median": 0.06145099992863834,
+                            "standard_deviation": 0.008022977928640977,
+                            "minimum": 0.0478259997908026,
+                            "maximum": 0.0643540000601206
+                        }
+                    }
+                },
+                {
+                    "id": "cnn",
+                    "name": "CNN",
+                    "source_key": "CNN",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.539,
+                            "median": 0.539,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.539,
+                            "maximum": 0.539
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 1.6234353399951942,
+                            "median": 1.6148015999933705,
+                            "standard_deviation": 0.03197582564530435,
+                            "minimum": 1.5828727999905823,
+                            "maximum": 1.66539819999889
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.016609859996242447,
+                            "median": 0.015274399993359111,
+                            "standard_deviation": 0.002382688669843759,
+                            "minimum": 0.01479819999076426,
+                            "maximum": 0.020222099992679432
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 61129.19140843368,
+                            "median": 65469.02008817188,
+                            "standard_deviation": 8071.549914909538,
+                            "minimum": 49450.84834720471,
+                            "maximum": 67575.78628644784
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.23329120010021143,
+                            "median": 0.17575200065039098,
+                            "standard_deviation": 0.1470341627585627,
+                            "minimum": 0.1496489999408368,
+                            "maximum": 0.49550199968507513
+                        }
+                    }
+                }
+            ]
+        },
+        "optimized": {
+            "run_id": "run_0002",
+            "trial_count": 5,
+            "latency_samples": 100,
+            "warmup_count": 10,
+            "requested_thread_limit": 6,
+            "classifiers": [
+                {
+                    "id": "knn_1",
+                    "name": "KNN (k=1)",
+                    "source_key": "KNN_k1",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.938,
+                            "median": 0.938,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.938,
+                            "maximum": 0.938
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0,
+                            "median": 0.0,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.0,
+                            "maximum": 0.0
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.16021250000048895,
+                            "median": 0.15907539999170695,
+                            "standard_deviation": 0.013323842613135364,
+                            "minimum": 0.14681150000251364,
+                            "maximum": 0.17681540000194218
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 6276.086414335652,
+                            "median": 6286.327113130835,
+                            "standard_deviation": 517.2149510302456,
+                            "minimum": 5655.615970040029,
+                            "maximum": 6811.455505753149
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 16.932306199829327,
+                            "median": 16.697978000884177,
+                            "standard_deviation": 0.5942848087057259,
+                            "minimum": 16.40334099996835,
+                            "maximum": 17.930265999457333
+                        }
+                    }
+                },
+                {
+                    "id": "knn_3",
+                    "name": "KNN (k=3)",
+                    "source_key": "KNN_k3",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.942,
+                            "median": 0.942,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.942,
+                            "maximum": 0.942
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0,
+                            "median": 0.0,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.0,
+                            "maximum": 0.0
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.14806006000435445,
+                            "median": 0.1478858000045875,
+                            "standard_deviation": 0.0012536688202416041,
+                            "minimum": 0.14653630000248086,
+                            "maximum": 0.15002570000069682
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 6754.401666497976,
+                            "median": 6761.974442231637,
+                            "standard_deviation": 56.95092801095347,
+                            "minimum": 6665.524640080702,
+                            "maximum": 6824.24764364236
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 16.709034799976507,
+                            "median": 16.693008001020644,
+                            "standard_deviation": 0.06700812694005312,
+                            "minimum": 16.61665199950221,
+                            "maximum": 16.776880999823334
+                        }
+                    }
+                },
+                {
+                    "id": "knn_5",
+                    "name": "KNN (k=5)",
+                    "source_key": "KNN_k5",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.936,
+                            "median": 0.936,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.936,
+                            "maximum": 0.936
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0,
+                            "median": 0.0,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.0,
+                            "maximum": 0.0
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.14713854000146967,
+                            "median": 0.14720649999799207,
+                            "standard_deviation": 0.0010784642191836692,
+                            "minimum": 0.1453901000058977,
+                            "maximum": 0.1482187000074191
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 6796.609659019208,
+                            "median": 6793.17829045348,
+                            "standard_deviation": 50.09777156167677,
+                            "minimum": 6746.787011017806,
+                            "maximum": 6878.047404599319
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 16.704492400371237,
+                            "median": 16.691262000240386,
+                            "standard_deviation": 0.05246024476997688,
+                            "minimum": 16.655934000154957,
+                            "maximum": 16.791650000377558
+                        }
+                    }
+                },
+                {
+                    "id": "naive_bayes",
+                    "name": "Naive Bayes",
+                    "source_key": "Naive_Bayes",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.817,
+                            "median": 0.817,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.817,
+                            "maximum": 0.817
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0070234599988907576,
+                            "median": 0.007000699988566339,
+                            "standard_deviation": 0.0004450189581121248,
+                            "minimum": 0.006456499992054887,
+                            "maximum": 0.0076991000096313655
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.06628039999632165,
+                            "median": 0.06621189998986665,
+                            "standard_deviation": 0.00042146353699789836,
+                            "minimum": 0.06585519999498501,
+                            "maximum": 0.0668949000100838
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 15087.903223397216,
+                            "median": 15103.025289306668,
+                            "standard_deviation": 95.68170946349665,
+                            "minimum": 14948.822703214431,
+                            "maximum": 15184.829748845219
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.06734639994101599,
+                            "median": 0.06629299983615056,
+                            "standard_deviation": 0.0023306728431075536,
+                            "minimum": 0.06581700057722628,
+                            "maximum": 0.07145999989006668
+                        }
+                    }
+                },
+                {
+                    "id": "linear",
+                    "name": "Linear Classifier",
+                    "source_key": "Linear",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.845,
+                            "median": 0.845,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.845,
+                            "maximum": 0.845
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 36.54910975999955,
+                            "median": 39.10298489998968,
+                            "standard_deviation": 4.14792504934799,
+                            "minimum": 31.97139970000717,
+                            "maximum": 40.32998399999633
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0017065399966668337,
+                            "median": 0.0015996000001905486,
+                            "standard_deviation": 0.0002627263556328432,
+                            "minimum": 0.0014664000045740977,
+                            "maximum": 0.001995099999476224
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 596869.1334500519,
+                            "median": 625156.2889977978,
+                            "standard_deviation": 88521.04093195968,
+                            "minimum": 501228.0087527097,
+                            "maximum": 681942.1691767116
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.006237799971131608,
+                            "median": 0.006238999922061339,
+                            "standard_deviation": 1.658926712395053e-05,
+                            "minimum": 0.006212999724084511,
+                            "maximum": 0.006259000219870359
+                        }
+                    }
+                },
+                {
+                    "id": "mlp",
+                    "name": "MLP",
+                    "source_key": "MLP",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.941,
+                            "median": 0.941,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.941,
+                            "maximum": 0.941
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 5.316119979997166,
+                            "median": 5.339374099989072,
+                            "standard_deviation": 0.07592154133273626,
+                            "minimum": 5.2235988000029465,
+                            "maximum": 5.416766099995584
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.0007948399957967922,
+                            "median": 0.0008144999883370474,
+                            "standard_deviation": 3.4012103134039034e-05,
+                            "minimum": 0.0007543999963672832,
+                            "maximum": 0.0008235999994212762
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 1259989.1439630508,
+                            "median": 1227747.1016809775,
+                            "standard_deviation": 54753.619268707145,
+                            "minimum": 1214181.6424267555,
+                            "maximum": 1325556.740211257
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.05657800019253045,
+                            "median": 0.05279900040477514,
+                            "standard_deviation": 0.009349047117451431,
+                            "minimum": 0.04835199928493239,
+                            "maximum": 0.06717299955198541
+                        }
+                    }
+                },
+                {
+                    "id": "cnn",
+                    "name": "CNN",
+                    "source_key": "CNN",
+                    "trial_count": 5,
+                    "evaluation_sample_count": 1000,
+                    "measurements": {
+                        "accuracy": {
+                            "count": 5,
+                            "mean": 0.976,
+                            "median": 0.976,
+                            "standard_deviation": 0.0,
+                            "minimum": 0.976,
+                            "maximum": 0.976
+                        },
+                        "training_time_seconds": {
+                            "count": 5,
+                            "mean": 16.062086760005332,
+                            "median": 15.911771600003703,
+                            "standard_deviation": 0.2322949755608697,
+                            "minimum": 15.876583600009326,
+                            "maximum": 16.397389200006728
+                        },
+                        "batch_prediction_time_seconds": {
+                            "count": 5,
+                            "mean": 0.020753839996177702,
+                            "median": 0.02028480000444688,
+                            "standard_deviation": 0.0009162444278207981,
+                            "minimum": 0.02000709999992978,
+                            "maximum": 0.022149899989017285
+                        },
+                        "throughput_images_per_second": {
+                            "count": 5,
+                            "mean": 48257.00848721526,
+                            "median": 49297.99651861383,
+                            "standard_deviation": 2071.882924212415,
+                            "minimum": 45146.93070830278,
+                            "maximum": 49982.25629918928
+                        },
+                        "mean_individual_latency_milliseconds": {
+                            "count": 5,
+                            "mean": 0.16910919971996918,
+                            "median": 0.16411999895353802,
+                            "standard_deviation": 0.01732964751507697,
+                            "minimum": 0.15427399950567633,
+                            "maximum": 0.19823099981294945
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "pareto_analysis": {
+        "accuracy_vs_latency": {
+            "objectives": {
+                "accuracy": "maximize",
+                "mean_individual_latency_milliseconds": "minimize"
+            },
+            "baseline": {
+                "pareto_optimal_models": [
+                    "knn_3",
+                    "knn_5",
+                    "naive_bayes",
+                    "linear",
+                    "mlp"
+                ]
+            },
+            "optimized": {
+                "pareto_optimal_models": [
+                    "linear",
+                    "mlp",
+                    "cnn"
+                ]
+            }
+        },
+        "accuracy_vs_throughput": {
+            "objectives": {
+                "accuracy": "maximize",
+                "throughput_images_per_second": "maximize"
+            },
+            "baseline": {
+                "pareto_optimal_models": [
+                    "knn_3",
+                    "knn_5",
+                    "naive_bayes",
+                    "mlp"
+                ]
+            },
+            "optimized": {
+                "pareto_optimal_models": [
+                    "mlp",
+                    "cnn"
+                ]
+            }
+        },
+        "accuracy_vs_training_cost": {
+            "objectives": {
+                "accuracy": "maximize",
+                "training_time_seconds": "minimize"
+            },
+            "baseline": {
+                "pareto_optimal_models": [
+                    "knn_3"
+                ]
+            },
+            "optimized": {
+                "pareto_optimal_models": [
+                    "knn_3",
+                    "cnn"
+                ]
+            }
+        },
+        "multi_objective_performance": {
+            "objectives": {
+                "accuracy": "maximize",
+                "throughput_images_per_second": "maximize",
+                "training_time_seconds": "minimize",
+                "mean_individual_latency_milliseconds": "minimize"
+            },
+            "baseline": {
+                "pareto_optimal_models": [
+                    "knn_3",
+                    "knn_5",
+                    "naive_bayes",
+                    "linear",
+                    "mlp"
+                ]
+            },
+            "optimized": {
+                "pareto_optimal_models": [
+                    "knn_3",
+                    "knn_5",
+                    "naive_bayes",
+                    "linear",
+                    "mlp",
+                    "cnn"
+                ]
+            }
+        }
+    },
+    "fingerprint_verification_status": "legacy_unverified",
+    "methodological_notes": [
+        "Measurements summarize repeated benchmark trials.",
+        "Accuracy is stored as a fraction.",
+        "Latency is measured in milliseconds.",
+        "Training and batch prediction times are measured in seconds.",
+        "Throughput is measured in images per second.",
+        "Timings exclude frontend and network overhead.",
+        "KNN benchmark timings include repeated data preparation.",
+        "Fixed seeds and datasets do not measure generalization variability.",
+        "Requested thread limits are not a universal CPU thread cap.",
+        "Quick benchmark fingerprints were not recorded in these legacy runs."
+    ]
+}

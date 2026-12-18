@@ -1,0 +1,101 @@
+{
+    "schema_version": 1,
+    "dataset": "MNIST",
+    "mode": "quick",
+    "evaluation_split": "validation",
+    "training_samples": 5000,
+    "validation_samples": 1000,
+    "classifiers": [
+        {
+            "id": "knn_1",
+            "name": "KNN (k=1)",
+            "source_key": "KNN_k1",
+            "baseline_accuracy": 0.938,
+            "optimized_accuracy": 0.938,
+            "accuracy_gain_percentage_points": 0.0,
+            "baseline_errors": 62,
+            "optimized_errors": 62,
+            "net_errors_removed": 0,
+            "relative_error_reduction_percent": 0.0
+        },
+        {
+            "id": "knn_3",
+            "name": "KNN (k=3)",
+            "source_key": "KNN_k3",
+            "baseline_accuracy": 0.942,
+            "optimized_accuracy": 0.942,
+            "accuracy_gain_percentage_points": 0.0,
+            "baseline_errors": 58,
+            "optimized_errors": 58,
+            "net_errors_removed": 0,
+            "relative_error_reduction_percent": 0.0
+        },
+        {
+            "id": "knn_5",
+            "name": "KNN (k=5)",
+            "source_key": "KNN_k5",
+            "baseline_accuracy": 0.936,
+            "optimized_accuracy": 0.936,
+            "accuracy_gain_percentage_points": 0.0,
+            "baseline_errors": 64,
+            "optimized_errors": 64,
+            "net_errors_removed": 0,
+            "relative_error_reduction_percent": 0.0
+        },
+        {
+            "id": "naive_bayes",
+            "name": "Naive Bayes",
+            "source_key": "Naive_Bayes",
+            "baseline_accuracy": 0.817,
+            "optimized_accuracy": 0.817,
+            "accuracy_gain_percentage_points": 0.0,
+            "baseline_errors": 183,
+            "optimized_errors": 183,
+            "net_errors_removed": 0,
+            "relative_error_reduction_percent": 0.0
+        },
+        {
+            "id": "linear",
+            "name": "Linear Classifier",
+            "source_key": "Linear",
+            "baseline_accuracy": 0.486,
+            "optimized_accuracy": 0.845,
+            "accuracy_gain_percentage_points": 35.9,
+            "baseline_errors": 514,
+            "optimized_errors": 155,
+            "net_errors_removed": 359,
+            "relative_error_reduction_percent": 69.8443579766537
+        },
+        {
+            "id": "mlp",
+            "name": "MLP",
+            "source_key": "MLP",
+            "baseline_accuracy": 0.741,
+            "optimized_accuracy": 0.941,
+            "accuracy_gain_percentage_points": 19.999999999999996,
+            "baseline_errors": 259,
+            "optimized_errors": 59,
+            "net_errors_removed": 200,
+            "relative_error_reduction_percent": 77.22007722007721
+        },
+        {
+            "id": "cnn",
+            "name": "CNN",
+            "source_key": "CNN",
+            "baseline_accuracy": 0.539,
+            "optimized_accuracy": 0.976,
+            "accuracy_gain_percentage_points": 43.699999999999996,
+            "baseline_errors": 461,
+            "optimized_errors": 24,
+            "net_errors_removed": 437,
+            "relative_error_reduction_percent": 94.79392624728851
+        }
+    ],
+    "methodological_notes": [
+        "Both configurations use matching evaluation labels.",
+        "Multiple training settings were changed together.",
+        "Accuracy gain is expressed in percentage points.",
+        "Relative error reduction is measured against baseline errors.",
+        "These results do not represent official test-set performance."
+    ]
+}

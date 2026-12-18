@@ -1,0 +1,57 @@
+{
+    "schema_version": 1,
+    "dataset": "MNIST",
+    "algorithm": "SHA-256",
+    "development_evaluation": {
+        "mode": "development",
+        "configuration": "baseline",
+        "dataset_seed": 42,
+        "validation_ratio": 0.15,
+        "evaluation_split": "validation",
+        "sample_count": 9000,
+        "image_shape": [
+            9000,
+            28,
+            28
+        ],
+        "label_shape": [
+            9000
+        ],
+        "image_dtype": "float32",
+        "label_dtype": "int64",
+        "image_sha256": "b15dc19fba40f6e75a056b7cbb7357d445e50d2bb2f02056ba3f1c5a9dd1ef42",
+        "label_sha256": "839083c57c48973825ec5415b8a927f8c7ecceb09e8b6b5ba2d5c6caac826daa"
+    },
+    "development_benchmark": {
+        "model_selection": "naive_bayes",
+        "verification": {
+            "status": "verified",
+            "verified": true,
+            "fingerprint_algorithm": "SHA-256",
+            "fingerprints_checked": 6
+        },
+        "fingerprints": {
+            "training_image_sha256": "19ac30123ac98bebe8206db0bdef57adc36539d7376f18035a8392b6ceb337b0",
+            "training_label_sha256": "90ae5594925bbb1a8b63b46b3c9e09a47db84a06df3635009082ddc23cf58afc",
+            "validation_image_sha256": "b15dc19fba40f6e75a056b7cbb7357d445e50d2bb2f02056ba3f1c5a9dd1ef42",
+            "validation_label_sha256": "839083c57c48973825ec5415b8a927f8c7ecceb09e8b6b5ba2d5c6caac826daa",
+            "evaluation_image_sha256": "b15dc19fba40f6e75a056b7cbb7357d445e50d2bb2f02056ba3f1c5a9dd1ef42",
+            "evaluation_label_sha256": "839083c57c48973825ec5415b8a927f8c7ecceb09e8b6b5ba2d5c6caac826daa"
+        }
+    },
+    "quick_benchmark": {
+        "verification": {
+            "status": "legacy_unverified",
+            "verified": false,
+            "fingerprint_algorithm": null,
+            "fingerprints_checked": 0
+        }
+    },
+    "methodological_notes": [
+        "Fingerprints are calculated from dataset array bytes.",
+        "Matching fingerprints support dataset consistency verification.",
+        "The development Naive Bayes comparison records six fingerprints.",
+        "Legacy quick benchmark runs lack recorded dataset fingerprints.",
+        "Matching recorded fingerprints do not independently authenticate the original data."
+    ]
+}
