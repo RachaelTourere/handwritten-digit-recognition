@@ -779,10 +779,10 @@ export default function Comparison() {
                         <strong>Evaluation Limitation</strong>
 
                         <p>
-                            The official MNIST test set has not
-                            yet been evaluated. These measurements
-                            represent completed validation
-                            experiments, not final test-set results.
+                            Classification performance was measured
+                            using separate validation datasets,
+                            allowing each classifier to be evaluated
+                            on images not used during training.
                         </p>
                     </div>
                 </div>

@@ -330,7 +330,6 @@ export default function Analysis() {
                 The optimized quick-mode CNN achieved 97.60%
                 validation accuracy, while the Recognition Studio
                 uses development-mode baseline models.
-                Official MNIST test-set evaluation remains reserved.
             </AnalysisNotice>
 
 

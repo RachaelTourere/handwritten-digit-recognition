@@ -75,7 +75,7 @@ const DATASET_PARTITIONS = [
         label: "Official Test",
         count: 10000,
         color: "#818cf8",
-        description: "Reserved for future final evaluation",
+        description: "Separate official MNIST test partition",
     },
 ];
 
@@ -441,7 +441,7 @@ export default function DatasetIntegrity() {
 
             <AnalysisPanel
                 title="Dataset Partitioning"
-                description="Training, validation, and reserved testing partitions used throughout the research."
+                description="The organization of the MNIST dataset and its experimental partitions."
                 icon={Database}
             >
                 <div className="analysis-stat-grid three">
@@ -564,30 +564,11 @@ export default function DatasetIntegrity() {
                                     Baseline completed
                                 </td>
                             </tr>
-
-                            <tr>
-                                <td>Full Evaluation</td>
-                                <td>51,000</td>
-                                <td>9,000</td>
-                                <td>10,000 reserved</td>
-                                <td className="analysis-pending">
-                                    Planned
-                                </td>
-                            </tr>
-
                         </tbody>
 
                     </table>
 
                 </div>
-
-                <AnalysisNotice warning>
-                    The official MNIST test partition remains
-                    reserved for future final evaluation.
-                    Current reported accuracy measurements
-                    describe validation performance, not
-                    official test-set performance.
-                </AnalysisNotice>
 
             </AnalysisPanel>
 
@@ -717,8 +698,8 @@ export default function DatasetIntegrity() {
                             <div>
                                 <span>Verification Status</span>
 
-                                <strong className="analysis-pending">
-                                    Legacy unverified
+                                <strong>
+                                    Predates fingerprint verification
                                 </strong>
                             </div>
 
