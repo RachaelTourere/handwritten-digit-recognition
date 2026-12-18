@@ -15,7 +15,8 @@ from cnn import CNNClassifier
 from mlp import MLPClassifier
 from linear_classifier import LinearClassifier
 from naive_bayes import NaiveBayesClassifier
-from data_loader import load_train_val_test
+from data_loader import DATA_DIR
+from torchvision.datasets import MNIST
 
 
 MODEL_DIR = (
@@ -163,20 +164,55 @@ class ModelService:
         # Load the original development training partition.
         print("Preparing KNN training data...", flush=True)
 
-        X_train, _, _, y_train, _, _ = load_train_val_test(
-            val_ratio=0.15,
-            seed=42,
+        dataset = MNIST(
+            root=str(DATA_DIR),
+            train=True,
+            download=True,
         )
 
-        self.knn_images = np.ascontiguousarray(
-            X_train.reshape(len(X_train), 784),
+        # Reproduce the original development dataset split.
+        rng = np.random.default_rng(42)
+
+        indices = np.arange(len(dataset))
+        rng.shuffle(indices)
+
+        val_size = int(len(dataset) * 0.15)
+        train_indices = indices[val_size:]
+
+        raw_images = dataset.data.numpy()
+        raw_labels = dataset.targets.numpy()
+
+        # Allocate only the required training array.
+        self.knn_images = np.empty(
+            (len(train_indices), 784),
             dtype=np.float32,
         )
 
-        self.knn_labels = np.asarray(
-            y_train,
-            dtype=np.int64,
+        # Process small chunks to reduce peak memory usage.
+        chunk_size = 1000
+
+        for start in range(0, len(train_indices), chunk_size):
+            end = min(
+                start + chunk_size,
+                len(train_indices),
+            )
+
+            selected_indices = train_indices[start:end]
+
+            self.knn_images[start:end] = (
+                raw_images[selected_indices]
+                .reshape(-1, 784)
+            )
+
+        # Normalize the selected training images in place.
+        self.knn_images /= 255.0
+
+        self.knn_labels = raw_labels[train_indices].astype(
+            np.int64
         )
+
+        # Release the original dataset references.
+        del raw_images, raw_labels, dataset
 
         # Cache squared norms for efficient distance calculations.
         self.knn_norms = np.einsum(
