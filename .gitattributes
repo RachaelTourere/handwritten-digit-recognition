@@ -1,1 +1,3 @@
 *.pdf binary
+*.pth binary
+*.npz binary
