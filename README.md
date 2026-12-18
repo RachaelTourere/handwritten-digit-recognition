@@ -6,11 +6,16 @@ An interactive machine learning research platform for handwritten
 digit recognition, classifier comparison, experimental analysis,
 and performance evaluation using the MNIST dataset.
 
+**[Explore the Live Application](https://patternlab-gamma.vercel.app/)** |
+**[Read the Research Report](frontend/public/PatternLab_Research_Report.pdf)**
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2B?logo=pytorch&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=black)
 
 ## Project Overview
 
@@ -31,6 +36,10 @@ experimental reproducibility.
 The research is presented through an interactive web application
 that allows users to experiment with trained classifiers and
 explore the findings through interactive visualizations.
+
+PatternLab is publicly deployed, allowing users to access the
+application directly through a web browser without installing
+software or configuring a local development environment.
 
 ## Research Highlights
 
@@ -221,6 +230,9 @@ predate fingerprint verification.
 | Frontend | React, Vite |
 | Interface | CSS, Framer Motion, Lucide |
 | Version control | Git, GitHub |
+| Frontend hosting | Vercel |
+| Backend hosting | Render |
+| Deployment | GitHub-integrated deployment |
 
 ## Application Architecture
 
@@ -249,6 +261,59 @@ Interactive Results
 Research dashboards use curated experimental data exported
 from the Python research pipeline.
 
+## Cloud Deployment
+
+PatternLab is publicly accessible through a cloud-hosted
+application, allowing users to explore the research and
+experiment with handwritten digit recognition without
+running the application locally.
+
+**Live application:**
+https://patternlab-gamma.vercel.app/
+
+### Deployment Architecture
+
+```text
+                  User's Web Browser
+                          |
+                          v
+                 Vercel (Frontend)
+                   React and Vite
+                          |
+                          v
+                  Render (Backend)
+                  FastAPI and Python
+                          |
+                          v
+            Machine Learning Classifiers
+```
+
+| Service | Purpose |
+|---|---|
+| Vercel | Frontend application hosting |
+| Render | Backend API and classifier inference |
+| GitHub | Source code management and deployment integration |
+
+The frontend communicates with the hosted FastAPI backend,
+which processes handwritten digit images and returns
+classification predictions and inference measurements.
+
+The deployed application uses the development baseline
+classifier configurations and a training partition of
+51,000 MNIST images.
+
+The Convolutional Neural Network is the default classifier
+in the Recognition Studio, offering a strong balance
+between classification accuracy and computational efficiency.
+
+Both hosting services are integrated with GitHub,
+supporting automatic deployment of application updates.
+
+The backend is hosted on Render's free tier and may require
+additional startup time following periods of inactivity.
+Research dashboards and documentation remain accessible
+while the backend initializes.
+
 ## Repository Structure
 
 ```text
@@ -261,13 +326,24 @@ handwritten-digit-recognition/
 |
 |-- frontend/
 |   |-- public/
+|   |   `-- PatternLab_Research_Report.pdf
 |   |-- src/
 |   |   |-- components/
 |   |   |-- data/
 |   |   |-- pages/
 |   |   |-- services/
 |   |   `-- styles/
+|   |-- vercel.json
 |   `-- package.json
+|
+|-- models/
+|   `-- development/
+|       `-- baseline/
+|           `-- all/
+|               |-- cnn_model.pth
+|               |-- mlp_model.pth
+|               |-- linear_model.npz
+|               `-- naive_bayes_model.npz
 |
 |-- experiments/
 |   |-- baseline/
@@ -287,17 +363,34 @@ handwritten-digit-recognition/
 |   `-- ...
 |
 |-- tests/
+|-- .gitattributes
+|-- .gitignore
 |-- requirements.txt
 `-- README.md
 ```
 
 ## Local Installation
 
+The deployed application can be accessed directly through
+the live website. The following instructions are intended
+for users who wish to run the application locally or
+reproduce the research experiments.
+
 ### Prerequisites
 
-- Python
+- Python 3.13
 - Node.js and npm
 - Git
+
+### Clone the Repository
+
+```powershell
+git clone https://github.com/RachaelTourere/handwritten-digit-recognition.git
+```
+
+```powershell
+cd handwritten-digit-recognition
+```
 
 ### Python Environment
 
@@ -305,23 +398,42 @@ From the repository root:
 
 ```powershell
 python -m venv .venv
+```
+
+Activate the virtual environment on Windows:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```powershell
 python -m pip install -r requirements.txt
 ```
 
 ### Prepare the Classifiers
 
-The raw dataset and generated model files are excluded
-from version control.
+Pretrained development baseline model artifacts for Naive Bayes,
+the Linear Classifier, MLP, and CNN are included in the repository.
 
-To generate the development baseline model artifacts:
+The MNIST dataset is automatically downloaded when needed
+to initialize the K-Nearest Neighbors classifiers.
+
+Retraining is not required to run the application.
+
+To reproduce the development baseline training and
+validation experiments, run:
 
 ```powershell
 python -m src.final_evaluation --mode development --model all --config baseline
 ```
 
-This step downloads or loads MNIST and performs model
-training and validation.
+This command downloads or loads MNIST and performs
+model training and validation.
+
+The raw dataset and additional generated experimental
+artifacts are excluded from version control.
 
 ### Start the Backend
 
@@ -341,11 +453,17 @@ http://localhost:8000/docs
 
 ### Start the Frontend
 
-Open a separate terminal:
+Open a separate terminal from the repository root:
 
 ```powershell
 cd frontend
+```
+
+```powershell
 npm install
+```
+
+```powershell
 npm run dev
 ```
 
@@ -355,7 +473,32 @@ http://localhost:5173
 
 The research dashboards use bundled experimental data,
 while interactive digit recognition requires the backend
-and generated model artifacts.
+and the associated classifier artifacts.
+
+### Environment Configuration
+
+The frontend uses the following environment variable
+to configure the backend API address:
+
+| Variable | Purpose |
+|---|---|
+| `VITE_API_BASE_URL` | Backend API base URL |
+
+For local development, the frontend defaults to:
+
+```text
+http://127.0.0.1:8000
+```
+
+The backend supports the following environment variable
+for configuring additional permitted frontend origins:
+
+| Variable | Purpose |
+|---|---|
+| `ALLOWED_ORIGINS` | Comma-separated list of permitted browser origins |
+
+Production environment variables are configured through
+the respective hosting services.
 
 ## API Endpoints
 
@@ -380,6 +523,12 @@ python -m src.final_evaluation --mode quick --model all --config baseline
 python -m src.final_evaluation --mode quick --model all --config optimized
 ```
 
+### Development Baseline Evaluation
+
+```powershell
+python -m src.final_evaluation --mode development --model all --config baseline
+```
+
 ### Computational Benchmarking
 
 ```powershell
@@ -394,11 +543,42 @@ python -m unittest discover -s tests
 
 ### Frontend Verification
 
+From the repository root:
+
 ```powershell
 cd frontend
+```
+
+```powershell
 npm run lint
+```
+
+```powershell
 npm run build
 ```
+
+## Understanding Predictions
+
+PatternLab recognizes handwritten digits by identifying
+patterns learned from examples in the MNIST dataset.
+
+When a user draws or uploads a digit, the application
+processes the image and generates a prediction based on
+the selected classifier.
+
+Different classifiers may produce different predictions
+because they use different approaches to pattern recognition.
+
+Classification scores also have different interpretations
+depending on the selected classifier. A high classification
+score does not guarantee a correct prediction.
+
+Handwriting styles, unusual digit shapes, and image quality
+can influence classification performance.
+
+These differences provide an opportunity to explore how
+machine learning algorithms interpret unfamiliar inputs
+and why classification errors occur.
 
 ## Research Report
 
@@ -407,7 +587,11 @@ experimental methodology, performance results, error analysis,
 training convergence, computational benchmarking, and
 research findings, see the full report.
 
-[PatternLab Research Report (PDF)](frontend/public/PatternLab_Research_Report.pdf)
+**[PatternLab Research Report (PDF)](frontend/public/PatternLab_Research_Report.pdf)**
+
+The research report is also accessible through the
+[Research Report page](https://patternlab-gamma.vercel.app/report)
+of the deployed application.
 
 ## Project Background
 
@@ -421,6 +605,11 @@ the relationship between mathematical foundations,
 experimental analysis, machine learning implementation,
 and practical software development.
 
+The project brings these concepts together through a
+publicly accessible application that demonstrates how
+machine learning research can be translated into an
+interactive user experience.
+
 ## Acknowledgments
 
 - MNIST handwritten digit dataset
@@ -429,6 +618,8 @@ and practical software development.
 - scikit-learn
 - FastAPI
 - React and Vite
+- Vercel
+- Render
 
 ---
 
