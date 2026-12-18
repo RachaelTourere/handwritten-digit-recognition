@@ -1,0 +1,12 @@
+{
+    "run_name": "learning_rate_0.0005",
+    "model": "linear",
+    "parameter": "learning_rate",
+    "parameter_value": 0.0005,
+    "configuration": {
+        "epochs": 50,
+        "seed": 42,
+        "learning_rate": 0.0005
+    },
+    "status": "started"
+}

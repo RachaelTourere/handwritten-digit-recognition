@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import time
 
@@ -36,25 +37,99 @@ MODELS_DIR = PROJECT_ROOT / "models"
 
 
 # Create the evaluation settings.
-def get_config(mode):
-    if mode == "quick":
-        return {
-            "train_size": 5000,
-            "val_size": 1000,
-            "linear_epochs": 50,
-            "mlp_epochs": 5,
-            "cnn_epochs": 5,
-            "evaluation_split": "validation"
-        }
+def get_config(mode, profile="baseline"):
+    quick = mode == "quick"
 
-    return {
-        "train_size": 51000,
-        "val_size": 9000,
-        "linear_epochs": 500,
-        "mlp_epochs": 10,
-        "cnn_epochs": 10,
-        "evaluation_split": "test"
+    config = {
+        "profile": profile,
+        "train_size": 5000 if quick else 51000,
+        "val_size": 1000 if quick else 9000,
+        "evaluation_split": "test" if mode == "full" else "validation",
+        "linear_epochs": 50 if quick else 500,
+        "mlp_epochs": 5 if quick else 10,
+        "cnn_epochs": 5 if quick else 10,
+        "linear_learning_rate": 0.001,
+        "mlp_learning_rate": 0.01,
+        "cnn_learning_rate": 0.01,
+        "mlp_batch_size": 64,
+        "cnn_batch_size": 64,
+        "seed": 42,
+        "knn_k_values": [1, 3, 5],
+        "knn_batch_size": 32,
     }
+
+    if profile == "optimized":
+        config.update({
+            "linear_epochs": 1000,
+            "linear_learning_rate": 0.01,
+            "mlp_epochs": 50,
+            "mlp_learning_rate": 0.1,
+            "mlp_batch_size": 32,
+            "cnn_epochs": 30,
+            "cnn_learning_rate": 0.05,
+            "cnn_batch_size": 16,
+        })
+
+    return config
+
+
+# Generate a SHA-256 fingerprint for a NumPy array.
+def calculate_array_hash(array):
+    array = np.ascontiguousarray(array)
+
+    return hashlib.sha256(array.tobytes()).hexdigest()
+
+
+# Save evaluation dataset integrity information.
+def save_dataset_integrity(
+    X_eval,
+    y_eval,
+    config,
+    mode,
+    results_dir
+):
+    if len(X_eval) != len(y_eval):
+        raise ValueError(
+            "Evaluation image and label counts do not match."
+        )
+
+    integrity = {
+        "dataset": "MNIST",
+        "mode": mode,
+        "configuration": config["profile"],
+        "dataset_seed": 42,
+        "validation_ratio": 0.15,
+        "evaluation_split": config["evaluation_split"],
+        "sample_count": len(X_eval),
+        "image_shape": list(X_eval.shape),
+        "label_shape": list(y_eval.shape),
+        "image_dtype": str(X_eval.dtype),
+        "label_dtype": str(y_eval.dtype),
+        "image_sha256": calculate_array_hash(X_eval),
+        "label_sha256": calculate_array_hash(y_eval)
+    }
+
+    file_path = results_dir / "dataset_integrity.json"
+
+    with open(file_path, "w", encoding="utf-8") as file:
+        json.dump(integrity, file, indent=4)
+
+    print("\nDATASET INTEGRITY")
+    print("=" * 40)
+
+    print("Dataset:", integrity["dataset"])
+    print("Evaluation split:", integrity["evaluation_split"])
+    print("Sample count:", integrity["sample_count"])
+
+    print("\nEvaluation image SHA-256:")
+    print(integrity["image_sha256"])
+
+    print("\nEvaluation label SHA-256:")
+    print(integrity["label_sha256"])
+
+    print("\nIntegrity record saved in:", file_path)
+
+    return integrity
 
 
 # Calculate classification performance metrics.
@@ -212,7 +287,8 @@ def run_knn(
     y_eval,
     results,
     results_dir,
-    figures_dir
+    figures_dir,
+    config
 ):
     print("\nEvaluating KNN...", flush=True)
 
@@ -226,13 +302,13 @@ def run_knn(
         y_train,
         X_eval_flat,
         y_eval,
-        k_values=(1, 3, 5),
-        batch_size=32
+        k_values=tuple(config["knn_k_values"]),
+        batch_size=config["knn_batch_size"]
     )
 
     elapsed = time.perf_counter() - start
 
-    for k in (1, 3, 5):
+    for k in config["knn_k_values"]:
         record_results(
             f"KNN_k{k}",
             y_eval,
@@ -420,6 +496,8 @@ def save_results(results, config, mode, results_dir):
         file.write("=" * 40 + "\n")
 
         file.write(f"Mode: {mode}\n")
+        file.write(f"Configuration: {config['profile']}\n")
+        file.write(json.dumps(config, indent=4) + "\n")
 
         file.write(
             f"Evaluation split: "
@@ -480,8 +558,13 @@ def main():
 
     parser.add_argument(
         "--mode",
-        choices=["quick", "full"],
-        default="quick"
+        choices=["quick", "development", "full"],
+        default="quick",
+        help=(
+            "quick: subset training and validation; "
+            "development: full training and validation; "
+            "full: final official test evaluation"
+        )
     )
 
     parser.add_argument(
@@ -497,15 +580,32 @@ def main():
         default="all"
     )
 
+    parser.add_argument(
+        "--config",
+        choices=["baseline", "optimized"],
+        default="baseline"
+    )
+
     args = parser.parse_args()
 
-    config = get_config(args.mode)
+    config = get_config(args.mode, args.config)
 
-    # Separate results by evaluation mode and model selection.
-    results_dir = RESULTS_DIR / args.mode / args.model
+    # Separate results by mode, configuration, and model.
+    results_dir = (
+        RESULTS_DIR
+        / args.mode
+        / args.config
+        / args.model
+    )
+
     figures_dir = results_dir / "figures"
 
-    models_dir = MODELS_DIR / args.mode
+    models_dir = (
+        MODELS_DIR
+        / args.mode
+        / args.config
+        / args.model
+    )
 
     results_dir.mkdir(parents=True, exist_ok=True)
     figures_dir.mkdir(parents=True, exist_ok=True)
@@ -514,6 +614,8 @@ def main():
     print("\nMNIST CLASSIFIER EVALUATION")
     print("=" * 40)
     print("Mode:", args.mode)
+    print("Configuration:", args.config)
+    print("Settings:", json.dumps(config, indent=4))
     print("Selected model:", args.model)
 
     print("\nLoading official MNIST dataset...")
@@ -529,14 +631,20 @@ def main():
     X_val = X_val[:config["val_size"]]
     y_val = y_val[:config["val_size"]]
 
-    # Quick mode uses validation images.
-    # Full mode uses the official MNIST test set.
-    if args.mode == "quick":
+    # Quick and development modes use validation data.
+    # Only full mode uses the official MNIST test set.
+    if config["evaluation_split"] == "validation":
         X_eval = X_val
         y_eval = y_val
-    else:
+
+    elif config["evaluation_split"] == "test":
         X_eval = X_test
         y_eval = y_test
+
+    else:
+        raise ValueError(
+            "Unsupported evaluation dataset split."
+        )
 
     print("\nDataset configuration:")
     print("Training images:", len(X_train))
@@ -549,6 +657,15 @@ def main():
         y_eval
     )
 
+    # Record the exact evaluation dataset before classification.
+    save_dataset_integrity(
+        X_eval,
+        y_eval,
+        config,
+        args.mode,
+        results_dir
+    )
+
     results = {}
 
     if args.model in ("all", "knn"):
@@ -559,7 +676,8 @@ def main():
             y_eval,
             results,
             results_dir,
-            figures_dir
+            figures_dir,
+            config
         )
 
     if args.model in ("all", "naive_bayes"):
@@ -576,9 +694,9 @@ def main():
 
     if args.model in ("all", "linear"):
         model = LinearClassifier(
-            learning_rate=0.001,
+            learning_rate=config["linear_learning_rate"],
             epochs=config["linear_epochs"],
-            seed=42
+            seed=config["seed"]
         )
 
         run_classifier(
@@ -599,10 +717,10 @@ def main():
 
     if args.model in ("all", "mlp"):
         model = MLPClassifier(
-            learning_rate=0.01,
+            learning_rate=config["mlp_learning_rate"],
             epochs=config["mlp_epochs"],
-            batch_size=64,
-            seed=42
+            batch_size=config["mlp_batch_size"],
+            seed=config["seed"]
         )
 
         run_classifier(
@@ -623,10 +741,10 @@ def main():
 
     if args.model in ("all", "cnn"):
         model = CNNClassifier(
-            learning_rate=0.01,
+            learning_rate=config["cnn_learning_rate"],
             epochs=config["cnn_epochs"],
-            batch_size=64,
-            seed=42
+            batch_size=config["cnn_batch_size"],
+            seed=config["seed"]
         )
 
         run_classifier(

@@ -1,0 +1,26 @@
+{
+    "experiment": "mlp_batch_size",
+    "run_id": "mlp_batch_size_optimized",
+    "settings": {
+        "model": "mlp",
+        "parameter": "batch_size",
+        "values": [
+            16,
+            32,
+            64,
+            128,
+            256
+        ],
+        "fixed_parameters": {
+            "epochs": 50,
+            "learning_rate": 0.1,
+            "seed": 42
+        }
+    },
+    "dataset_seed": 42,
+    "validation_ratio": 0.15,
+    "training_samples": 5000,
+    "validation_samples": 1000,
+    "dataset_fingerprint": "1407a6a76e2c2858449d41062c42c0c51882ada77ec8b63c473261544680c14c",
+    "evaluation_split": "validation"
+}

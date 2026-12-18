@@ -1,0 +1,71 @@
+MNIST CLASSIFIER EVALUATION
+========================================
+Mode: quick
+Evaluation split: validation
+
+KNN_k1
+Accuracy: 93.80%
+Precision: 93.76%
+Recall: 93.98%
+F1-score: 93.78%
+Training time: 0.0000s
+Prediction time: 0.5733s
+Evaluation images: 1000
+Shared evaluation time for k=1, 3, and 5.
+
+KNN_k3
+Accuracy: 94.20%
+Precision: 94.31%
+Recall: 94.36%
+F1-score: 94.23%
+Training time: 0.0000s
+Prediction time: 0.5733s
+Evaluation images: 1000
+Shared evaluation time for k=1, 3, and 5.
+
+KNN_k5
+Accuracy: 93.60%
+Precision: 93.65%
+Recall: 93.70%
+F1-score: 93.57%
+Training time: 0.0000s
+Prediction time: 0.5733s
+Evaluation images: 1000
+Shared evaluation time for k=1, 3, and 5.
+
+Naive_Bayes
+Accuracy: 81.70%
+Precision: 82.31%
+Recall: 81.85%
+F1-score: 81.81%
+Training time: 0.0067s
+Prediction time: 0.0657s
+Evaluation images: 1000
+
+Linear
+Accuracy: 48.60%
+Precision: 48.24%
+Recall: 48.38%
+F1-score: 46.95%
+Training time: 1.5787s
+Prediction time: 0.0013s
+Evaluation images: 1000
+
+MLP
+Accuracy: 74.10%
+Precision: 76.50%
+Recall: 72.88%
+F1-score: 71.65%
+Training time: 0.3981s
+Prediction time: 0.0008s
+Evaluation images: 1000
+
+CNN
+Accuracy: 53.90%
+Precision: 83.29%
+Recall: 51.76%
+F1-score: 52.62%
+Training time: 1.5972s
+Prediction time: 0.0116s
+Evaluation images: 1000
+

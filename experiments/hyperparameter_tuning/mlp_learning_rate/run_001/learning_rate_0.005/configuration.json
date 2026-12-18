@@ -1,0 +1,13 @@
+{
+    "run_name": "learning_rate_0.005",
+    "model": "mlp",
+    "parameter": "learning_rate",
+    "parameter_value": 0.005,
+    "configuration": {
+        "epochs": 5,
+        "batch_size": 64,
+        "seed": 42,
+        "learning_rate": 0.005
+    },
+    "status": "started"
+}
